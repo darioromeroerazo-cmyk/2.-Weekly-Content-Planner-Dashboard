@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IA Para Guanacos — Un curriculum para pensar con IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<template id="__bundler_thumbnail" data-bg-color="#0B0B0C">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0B0B0C"/>
+    <text x="120" y="380" font-family="Georgia, serif" font-size="180" fill="#F2EFE8">IA</text>
+    <text x="120" y="540" font-family="Georgia, serif" font-style="italic" font-size="140" fill="#D97757">para</text>
+    <text x="120" y="680" font-family="Georgia, serif" font-size="120" fill="#F2EFE8">guanacos.</text>
+    <rect x="120" y="120" width="80" height="3" fill="#D97757"/>
+    <text x="120" y="170" font-family="monospace" font-size="22" fill="#9A968D" letter-spacing="3">CURRICULUM · 6 NIVELES</text>
+    <circle cx="1020" cy="400" r="160" fill="none" stroke="#D97757" stroke-width="2" stroke-dasharray="6 8" opacity="0.5"/>
+  </svg>
+</template>
+<script>
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "accent": "terracotta",
+  "headline": "serif",
+  "density": "editorial"
+}/*EDITMODE-END*/;
+</script>
+<style>
+  :root {
+    --bg: #0B0B0C;
+    --bg-elev: #131315;
+    --bg-elev-2: #1B1B1E;
+    --ink: #F2EFE8;
+    --ink-dim: #9A968D;
+    --ink-dimmer: #5C5A55;
+    --rule: #26262A;
+    --rule-soft: #1E1E22;
+
+    /* accent variants */
+    --accent-terracotta: oklch(0.72 0.14 45);
+    --accent-terracotta-soft: oklch(0.72 0.14 45 / 0.18);
+    --accent-lime: oklch(0.86 0.19 128);
+    --accent-lime-soft: oklch(0.86 0.19 128 / 0.18);
+    --accent-ice: oklch(0.82 0.14 230);
+    --accent-ice-soft: oklch(0.82 0.14 230 / 0.18);
+
+    --accent: var(--accent-terracotta);
+    --accent-soft: var(--accent-terracotta-soft);
+
+    --f-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+    --f-grotesk: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --f-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+    --f-headline: var(--f-serif);
+
+    --pad-x: clamp(20px, 5vw, 88px);
+    --gap: clamp(60px, 9vw, 140px);
+  }
+
+  [data-accent="lime"] { --accent: var(--accent-lime); --accent-soft: var(--accent-lime-soft); }
+  [data-accent="ice"] { --accent: var(--accent-ice); --accent-soft: var(--accent-ice-soft); }
+
+  [data-headline="grotesk"] { --f-headline: var(--f-grotesk); }
+  [data-headline="mono"] { --f-headline: var(--f-mono); }
+
+  [data-density="compact"] { --gap: clamp(40px, 6vw, 80px); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body {
+    font-family: var(--f-sans);
+    font-weight: 400;
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ---------------- chrome ---------------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px var(--pad-x);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(11,11,12,0.72);
+    border-bottom: 1px solid var(--rule-soft);
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .brand-mark {
+    width: 22px; height: 22px; border-radius: 4px;
+    background: var(--accent);
+    display: grid; place-items: center;
+    color: var(--bg); font-weight: 700; font-size: 11px;
+    font-family: var(--f-grotesk);
+  }
+  .topnav { display: flex; gap: 22px; color: var(--ink-dim); }
+  .topnav a:hover { color: var(--ink); }
+  .topcta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    color: var(--ink);
+    transition: border-color .2s, color .2s;
+  }
+  .topcta:hover { border-color: var(--accent); color: var(--accent); }
+  .topcta .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* ---------------- hero ---------------- */
+  .hero {
+    padding: clamp(60px, 10vh, 120px) var(--pad-x) clamp(80px, 14vh, 160px);
+    position: relative;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--f-mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 36px;
+  }
+  .hero-eyebrow .bar { width: 28px; height: 1px; background: var(--accent); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 90px);
+    align-items: end;
+  }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  h1.hero-title {
+    font-family: var(--f-headline);
+    font-weight: 400;
+    font-size: clamp(56px, 9vw, 148px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  h1.hero-title .it { font-style: italic; color: var(--accent); }
+  h1.hero-title .dim { color: var(--ink-dim); }
+  h1.hero-title .stroke {
+    -webkit-text-stroke: 1px var(--ink-dim);
+    color: transparent;
+  }
+
+  .hero-side {
+    border-left: 1px solid var(--rule);
+    padding-left: clamp(20px, 3vw, 36px);
+    max-width: 420px;
+  }
+  .hero-side p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    margin-bottom: 28px;
+    text-wrap: pretty;
+  }
+  .hero-side p strong { color: var(--ink); font-weight: 500; }
+
+  .hero-meta {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: var(--ink-dimmer);
+    letter-spacing: 0.04em;
+  }
+  .hero-meta .k { display: block; color: var(--ink-dim); margin-bottom: 4px; }
+  .hero-meta .v { color: var(--ink); font-size: 13px; }
+
+  /* marquee strip */
+  .strip {
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 18px 0;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .strip-track {
+    display: flex; gap: 48px;
+    white-space: nowrap;
+    animation: slide 40s linear infinite;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+  .strip-track span.accent { color: var(--accent); }
+  @keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------------- section generic ---------------- */
+  section.block { padding: var(--gap) var(--pad-x); border-bottom: 1px solid var(--rule-soft); }
+  .section-label {
+    display: flex; align-items: baseline; gap: 14px;
+    font-family: var(--f-mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--ink-dim);
+    margin-bottom: 44px;
+  }
+  .section-label .num { color: var(--accent); }
+  .section-label .rule { flex: 1; height: 1px; background: var(--rule); }
+
+  /* ---------------- philosophy ---------------- */
+  .philo {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 7vw, 100px);
+  }
+  @media (max-width: 900px) { .philo { grid-template-columns: 1fr; } }
+  .philo h2 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(34px, 4.2vw, 60px); line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .philo h2 .it { font-style: italic; color: var(--accent); }
+  .philo-body p {
+    font-size: 19px; line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 22px;
+    max-width: 58ch;
+    text-wrap: pretty;
+  }
+  .philo-body p.muted { color: var(--ink-dim); font-size: 16px; }
+
+  .pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 36px;
+  }
+  @media (max-width: 680px) { .pillars { grid-template-columns: 1fr; } }
+  .pillar {
+    border: 1px solid var(--rule);
+    padding: 22px;
+    background: var(--bg-elev);
+  }
+  .pillar .tag {
+    font-family: var(--f-mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .pillar h4 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: 24px; line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .pillar p { font-size: 13.5px; color: var(--ink-dim); line-height: 1.55; }
+
+  /* ---------------- curriculum chapters ---------------- */
+  .curriculum-intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: clamp(40px, 6vw, 80px);
+    margin-bottom: 80px;
+  }
+  @media (max-width: 900px) { .curriculum-intro { grid-template-columns: 1fr; } }
+  .curriculum-intro h2 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(44px, 6vw, 88px); line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .curriculum-intro h2 .it { font-style: italic; color: var(--accent); }
+  .curriculum-intro p { color: var(--ink-dim); font-size: 17px; line-height: 1.55; max-width: 56ch; }
+
+  .chapter {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    padding: clamp(36px, 5vw, 56px) 0;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  @media (max-width: 900px) {
+    .chapter { grid-template-columns: 1fr; gap: 22px; }
+  }
+  .chapter:last-child { border-bottom: 1px solid var(--rule); }
+
+  .ch-idx {
+    position: relative;
+  }
+  .ch-idx .lvl {
+    font-family: var(--f-mono); font-size: 11px;
+    letter-spacing: 0.14em; color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ch-idx .big {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(72px, 9vw, 128px); line-height: 0.88;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .chapter:hover .ch-idx .big { color: var(--accent); transition: color .3s; }
+
+  .ch-main h3 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(28px, 3vw, 44px); line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+    text-wrap: balance;
+  }
+  .ch-main h3 .it { font-style: italic; color: var(--accent); }
+  .ch-main .obj {
+    font-family: var(--f-mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--ink-dim);
+    margin-bottom: 18px;
+  }
+  .ch-main p.lead {
+    font-size: 16px; color: var(--ink); line-height: 1.55;
+    margin-bottom: 20px;
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .ch-main .tools {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 14px;
+  }
+  .ch-main .tools .tool {
+    font-family: var(--f-mono); font-size: 11px;
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    color: var(--ink-dim);
+  }
+  .ch-main .tools .tool.accent {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .ch-side {
+    border-left: 1px solid var(--rule);
+    padding-left: clamp(18px, 2.5vw, 28px);
+  }
+  @media (max-width: 900px) {
+    .ch-side { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 22px; }
+  }
+  .ch-side .side-tag {
+    font-family: var(--f-mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .ch-side ul { list-style: none; }
+  .ch-side li {
+    display: grid; grid-template-columns: 16px 1fr; gap: 10px;
+    font-size: 13.5px; color: var(--ink-dim); line-height: 1.5;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--rule-soft);
+  }
+  .ch-side li:last-child { border-bottom: 0; }
+  .ch-side li .bullet {
+    font-family: var(--f-mono); font-size: 10px;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+
+  /* ---------------- audience ---------------- */
+  .aud {
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: clamp(40px, 6vw, 90px);
+  }
+  @media (max-width: 900px) { .aud { grid-template-columns: 1fr; } }
+  .aud h2 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 64px); line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .aud h2 .it { font-style: italic; color: var(--accent); }
+  .aud-sub { color: var(--ink-dim); font-size: 16px; margin-top: 18px; max-width: 40ch; }
+
+  .aud-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  @media (max-width: 680px) { .aud-list { grid-template-columns: 1fr; } }
+  .aud-item {
+    background: var(--bg);
+    padding: 24px 22px;
+    display: flex; flex-direction: column; gap: 6px;
+    min-height: 140px;
+    transition: background .25s;
+  }
+  .aud-item:hover { background: var(--bg-elev); }
+  .aud-item .idx {
+    font-family: var(--f-mono); font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .aud-item h5 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: 22px; line-height: 1.1;
+  }
+  .aud-item p { font-size: 13px; color: var(--ink-dim); margin-top: 4px; }
+
+  /* ---------------- mascot block ---------------- */
+  .mascot-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(30px, 5vw, 70px);
+    align-items: center;
+  }
+  @media (max-width: 900px) { .mascot-row { grid-template-columns: 1fr; } }
+  .mascot-placeholder {
+    aspect-ratio: 4 / 5;
+    position: relative;
+    border: 1px solid var(--rule);
+    background:
+      repeating-linear-gradient(135deg,
+        transparent 0 14px,
+        rgba(255,255,255,0.02) 14px 28px),
+      var(--bg-elev);
+    overflow: hidden;
+  }
+  .mascot-placeholder::before {
+    content: "[ guanaco art · pendiente ]";
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    font-family: var(--f-mono); font-size: 12px;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+  }
+  .mascot-placeholder::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 56%; height: 56%;
+    border: 1px dashed var(--accent);
+    border-radius: 50%;
+    opacity: 0.35;
+  }
+  .mascot-copy h2 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(36px, 4.6vw, 66px); line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+  }
+  .mascot-copy h2 .it { font-style: italic; color: var(--accent); }
+  .mascot-copy p {
+    color: var(--ink-dim); font-size: 16px;
+    margin-bottom: 16px; max-width: 46ch;
+    text-wrap: pretty;
+  }
+
+  /* ---------------- tiktok stats ---------------- */
+  .tt-wrap {
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    padding: clamp(32px, 5vw, 56px);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(30px, 5vw, 70px);
+    align-items: center;
+  }
+  @media (max-width: 900px) { .tt-wrap { grid-template-columns: 1fr; } }
+  .tt-wrap .tt-tag {
+    font-family: var(--f-mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .tt-wrap h3 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(32px, 4vw, 52px); line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .tt-wrap h3 .it { font-style: italic; color: var(--accent); }
+  .tt-wrap .tt-desc { color: var(--ink-dim); font-size: 15px; margin-top: 14px; max-width: 42ch; }
+
+  .tt-stats {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .tt-stat {
+    background: var(--bg);
+    padding: 24px 20px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .tt-stat .k {
+    font-family: var(--f-mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .tt-stat .v {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: 44px; line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .tt-stat .v .unit {
+    font-family: var(--f-mono); font-size: 14px;
+    color: var(--ink-dim); letter-spacing: 0.04em;
+    margin-left: 4px;
+  }
+  .tt-stat .trend {
+    font-family: var(--f-mono); font-size: 11px;
+    color: var(--accent);
+  }
+
+  /* ---------------- playlist grid ---------------- */
+  .pl-head {
+    display: flex; justify-content: space-between; align-items: end;
+    flex-wrap: wrap; gap: 20px;
+    margin-bottom: 40px;
+  }
+  .pl-head h2 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(36px, 4.4vw, 60px); line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .pl-head h2 .it { font-style: italic; color: var(--accent); }
+  .pl-head .note { color: var(--ink-dim); font-family: var(--f-mono); font-size: 12px; }
+
+  .pl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  @media (max-width: 1000px) { .pl-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .pl-grid { grid-template-columns: 1fr; } }
+  .pl-card {
+    background: var(--bg);
+    padding: 22px 20px;
+    min-height: 170px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: background .25s;
+  }
+  .pl-card:hover { background: var(--bg-elev); }
+  .pl-card .pl-num {
+    font-family: var(--f-mono); font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .pl-card h4 {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: 24px; line-height: 1.05;
+    margin-top: 20px;
+  }
+  .pl-card p {
+    font-size: 12.5px; color: var(--ink-dim);
+    margin-top: 8px; line-height: 1.45;
+  }
+  .pl-card.special {
+    background: var(--accent-soft);
+  }
+  .pl-card.special:hover { background: var(--accent-soft); }
+  .pl-card.special .pl-num { color: var(--ink); }
+
+  /* ---------------- manifesto / pull quote ---------------- */
+  .manifesto {
+    text-align: center;
+    padding: clamp(80px, 14vh, 160px) var(--pad-x);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .manifesto .q-mark {
+    font-family: var(--f-headline);
+    font-style: italic;
+    font-size: 120px; line-height: 1;
+    color: var(--accent);
+    margin-bottom: -10px;
+  }
+  .manifesto blockquote {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(32px, 4.2vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+    margin: 0 auto;
+    text-wrap: balance;
+  }
+  .manifesto blockquote .it { font-style: italic; color: var(--accent); }
+  .manifesto cite {
+    display: block;
+    font-family: var(--f-mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-dim);
+    font-style: normal;
+    margin-top: 36px;
+  }
+
+  /* ---------------- footer ---------------- */
+  footer.foot {
+    padding: 60px var(--pad-x) 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
+    gap: clamp(30px, 5vw, 60px);
+  }
+  @media (max-width: 800px) { footer.foot { grid-template-columns: 1fr 1fr; } }
+  footer.foot .col h6 {
+    font-family: var(--f-mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 16px;
+  }
+  footer.foot .col ul { list-style: none; display: grid; gap: 8px; }
+  footer.foot .col a { font-size: 14px; color: var(--ink); }
+  footer.foot .col a:hover { color: var(--accent); }
+  footer.foot .wordmark {
+    font-family: var(--f-headline); font-weight: 400;
+    font-size: clamp(40px, 5vw, 72px); line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  footer.foot .wordmark .it { font-style: italic; color: var(--accent); }
+  footer.foot .tag {
+    font-family: var(--f-mono); font-size: 11px;
+    color: var(--ink-dim); margin-top: 14px;
+  }
+  .legal {
+    padding: 20px var(--pad-x);
+    border-top: 1px solid var(--rule-soft);
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+    font-family: var(--f-mono); font-size: 11px;
+    color: var(--ink-dimmer);
+  }
+
+  /* ---------------- tweaks panel ---------------- */
+  #tweaks {
+    position: fixed; bottom: 20px; right: 20px;
+    z-index: 100;
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    padding: 16px;
+    min-width: 240px;
+    font-family: var(--f-mono); font-size: 11px;
+    color: var(--ink);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    display: none;
+  }
+  #tweaks.visible { display: block; }
+  #tweaks header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  #tweaks header .title {
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink-dim);
+    font-size: 10px;
+  }
+  #tweaks header .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+  }
+  #tweaks .row { margin-bottom: 12px; }
+  #tweaks .row:last-child { margin-bottom: 0; }
+  #tweaks .label {
+    color: var(--ink-dim);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-size: 9px;
+    margin-bottom: 6px;
+  }
+  #tweaks .opts { display: flex; gap: 4px; }
+  #tweaks .opt {
+    flex: 1;
+    padding: 7px 6px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    color: var(--ink-dim);
+    font-family: var(--f-mono); font-size: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .18s;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  #tweaks .opt:hover { color: var(--ink); border-color: var(--ink-dim); }
+  #tweaks .opt.active {
+    background: var(--accent); color: var(--bg); border-color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">G</div>
+    <span>IA Para Guanacos</span>
+  </div>
+  <nav class="topnav">
+    <a href="#filosofia">Filosofía</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#audiencia">Audiencia</a>
+    <a href="#playlists">Playlists</a>
+  </nav>
+  <a href="#" class="topcta">
+    <span class="dot"></span>
+    Ver en TikTok
+  </a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="bar"></span>
+    <span>Curriculum · 6 niveles · Desde cero</span>
+  </div>
+
+  <div class="hero-grid">
+    <h1 class="hero-title">
+      IA para<br>
+      <span class="it">pensar</span>,<br>
+      <span class="stroke">no solo</span><br>
+      para <span class="dim">usar.</span>
+    </h1>
+
+    <aside class="hero-side">
+      <p><strong>IA Para Guanacos</strong> no es un canal de tutoriales sueltos. Es un curriculum progresivo para cualquier persona — sin importar edad, profesión o nivel técnico — que quiera aprender a razonar con inteligencia artificial.</p>
+      <p>Las herramientas van a cambiar. <strong>El criterio, no.</strong></p>
+      <div class="hero-meta">
+        <div>
+          <span class="k">Formato</span>
+          <span class="v">TikTok</span>
+        </div>
+        <div>
+          <span class="k">Cadencia</span>
+          <span class="v">5 / sem</span>
+        </div>
+        <div>
+          <span class="k">Idioma</span>
+          <span class="v">Español</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="strip">
+  <div class="strip-track">
+    <span>ChatGPT</span><span class="accent">◆</span>
+    <span>Claude</span><span class="accent">◆</span>
+    <span>NotebookLM</span><span class="accent">◆</span>
+    <span>Perplexity</span><span class="accent">◆</span>
+    <span>Gemini</span><span class="accent">◆</span>
+    <span>Gamma</span><span class="accent">◆</span>
+    <span>DeepSeek</span><span class="accent">◆</span>
+    <span>Prompt Engineering</span><span class="accent">◆</span>
+    <span>Context Engineering</span><span class="accent">◆</span>
+    <span>ChatGPT</span><span class="accent">◆</span>
+    <span>Claude</span><span class="accent">◆</span>
+    <span>NotebookLM</span><span class="accent">◆</span>
+    <span>Perplexity</span><span class="accent">◆</span>
+    <span>Gemini</span><span class="accent">◆</span>
+    <span>Gamma</span><span class="accent">◆</span>
+    <span>DeepSeek</span><span class="accent">◆</span>
+    <span>Prompt Engineering</span><span class="accent">◆</span>
+    <span>Context Engineering</span><span class="accent">◆</span>
+  </div>
+</div>
+
+<!-- ============ PHILOSOPHY ============ -->
+<section class="block" id="filosofia">
+  <div class="section-label">
+    <span class="num">01</span>
+    <span>Filosofía</span>
+    <span class="rule"></span>
+    <span>Por qué este canal existe</span>
+  </div>
+
+  <div class="philo">
+    <h2>La habilidad más importante no es aprender una IA específica — es <span class="it">desarrollar el criterio</span> para elegir la correcta.</h2>
+    <div class="philo-body">
+      <p>Los tutoriales atraen audiencia. El criterio la retiene. Por eso este canal se construye sobre dos pilares que se sostienen mutuamente.</p>
+      <p class="muted">No es un canal sobre ChatGPT. No es un canal sobre Claude. Es un canal sobre cómo pensar cuando las herramientas cambian cada mes.</p>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="tag">Pilar 01</div>
+          <h4>Prompt &amp; Context Engineering</h4>
+          <p>La habilidad más transferible. Sin ella, toda IA rinde a la mitad. Con ella, hasta la versión gratuita rinde como la de pago.</p>
+        </div>
+        <div class="pillar">
+          <div class="tag">Pilar 02</div>
+          <h4>NotebookLM</h4>
+          <p>La herramienta transversal del canal. Aparece en múltiples niveles como acompañante del proceso de aprendizaje.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CURRICULUM ============ -->
+<section class="block" id="curriculum">
+  <div class="section-label">
+    <span class="num">02</span>
+    <span>Curriculum</span>
+    <span class="rule"></span>
+    <span>6 niveles · del miedo al sistema</span>
+  </div>
+
+  <div class="curriculum-intro">
+    <h2>De cero<br>a <span class="it">sistema.</span></h2>
+    <div>
+      <p>Seis niveles que van desde perder el miedo hasta construir flujos de trabajo donde tus IAs trabajan coordinadas. Cada nivel construye sobre el anterior; no hace falta seguirlos en orden cronológico, pero sí hay una coherencia pedagógica detrás.</p>
+    </div>
+  </div>
+
+  <!-- Level 0 -->
+  <article class="chapter">
+    <div class="ch-idx">
+      <div class="lvl">Nivel 00</div>
+      <div class="big">00</div>
+    </div>
+    <div class="ch-main">
+      <h3>Desmitificación</h3>
+      <div class="obj">Objetivo · Eliminar el miedo y la confusión sobre la IA</div>
+      <p class="lead">Antes de usar IA hay que superar el miedo. Un nivel corto pero esencial: qué es la IA, qué no es, y por qué no te va a quitar el trabajo si aprendes a usarla.</p>
+      <div class="tools">
+        <span class="tool">Gratis</span>
+        <span class="tool">Sin cuenta previa</span>
+        <span class="tool">Nivel cero técnico</span>
+      </div>
+    </div>
+    <div class="ch-side">
+      <div class="side-tag">Lo que vas a aprender</div>
+      <ul>
+        <li><span class="bullet">→</span><span>Qué es la IA y qué no es</span></li>
+        <li><span class="bullet">→</span><span>Por qué no te quita el trabajo si aprendes a usarla</span></li>
+        <li><span class="bullet">→</span><span>Cómo la IA puede ayudarte en tu caso específico</span></li>
+        <li><span class="bullet">→</span><span>Primera semilla del pensamiento crítico: la IA no es infalible</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Level 1 -->
+  <article class="chapter">
+    <div class="ch-idx">
+      <div class="lvl">Nivel 01</div>
+      <div class="big">01</div>
+    </div>
+    <div class="ch-main">
+      <h3>Tu primera IA — intuición con <span class="it">ChatGPT</span></h3>
+      <div class="obj">Objetivo · Desarrollar intuición y el hábito de consultar</div>
+      <p class="lead">No es aprender ChatGPT de punta a punta. Es cambiar un comportamiento: empezar a consultar con IA para todo. Hablar con ella sobre el día a día. Enviarle problemas reales y observar cómo los estructura.</p>
+      <div class="tools">
+        <span class="tool accent">ChatGPT</span>
+        <span class="tool">Versión gratuita</span>
+        <span class="tool">Móvil · micrófono</span>
+      </div>
+    </div>
+    <div class="ch-side">
+      <div class="side-tag">Lo que vas a aprender</div>
+      <ul>
+        <li><span class="bullet">→</span><span>Cómo razona y estructura problemas la IA</span></li>
+        <li><span class="bullet">→</span><span>Qué tipo de respuestas puedes esperar</span></li>
+        <li><span class="bullet">→</span><span>El hábito de consultar antes de hacer</span></li>
+        <li><span class="bullet">→</span><span>Primera alerta real: qué son las alucinaciones</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Level 2 -->
+  <article class="chapter">
+    <div class="ch-idx">
+      <div class="lvl">Nivel 02 · ⭐ Ancla</div>
+      <div class="big">02</div>
+    </div>
+    <div class="ch-main">
+      <h3>Prompt &amp; Context <span class="it">Engineering</span></h3>
+      <div class="obj">Objetivo · La habilidad más transferible del sistema</div>
+      <p class="lead">El nivel más importante. Sin esta habilidad, todas las herramientas rinden a la mitad. El contexto importa más que el prompt: explicarle a la IA quién eres, qué haces y cuál es tu objetivo.</p>
+      <div class="tools">
+        <span class="tool accent">Prompt Engineering</span>
+        <span class="tool accent">Context Engineering</span>
+        <span class="tool">Transversal</span>
+      </div>
+    </div>
+    <div class="ch-side">
+      <div class="side-tag">Lo que vas a aprender</div>
+      <ul>
+        <li><span class="bullet">→</span><span>Cómo estructurar una instrucción clara</span></li>
+        <li><span class="bullet">→</span><span>Dar ejemplos de lo que quieres y lo que no</span></li>
+        <li><span class="bullet">→</span><span>Especificar formato, tono y longitud</span></li>
+        <li><span class="bullet">→</span><span>Construir conversaciones con memoria y continuidad</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Level 3 -->
+  <article class="chapter">
+    <div class="ch-idx">
+      <div class="lvl">Nivel 03</div>
+      <div class="big">03</div>
+    </div>
+    <div class="ch-main">
+      <h3>Explora el <span class="it">ecosistema</span></h3>
+      <div class="obj">Objetivo · Ampliar el mapa, desarrollar criterio para comparar</div>
+      <p class="lead">La habilidad no es conocer cada herramienta — es aprender a comparar. El mismo prompt en distintas IAs. Algunas razonan paso a paso, otras van directas. Aquí también se profundiza el pensamiento crítico.</p>
+      <div class="tools">
+        <span class="tool">Claude</span>
+        <span class="tool">Gemini</span>
+        <span class="tool">DeepSeek</span>
+        <span class="tool">NotebookLM</span>
+        <span class="tool">Perplexity</span>
+        <span class="tool">Gamma</span>
+      </div>
+    </div>
+    <div class="ch-side">
+      <div class="side-tag">Framework de decisión</div>
+      <ul>
+        <li><span class="bullet">?</span><span>¿Necesito creatividad o precisión?</span></li>
+        <li><span class="bullet">?</span><span>¿Fuentes verificadas o generación de ideas?</span></li>
+        <li><span class="bullet">?</span><span>¿Tarea repetitiva o única?</span></li>
+        <li><span class="bullet">?</span><span>¿Requiere integración con otras herramientas?</span></li>
+        <li><span class="bullet">?</span><span>¿Presupuesto para pagar o necesito gratis?</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Level 4 -->
+  <article class="chapter">
+    <div class="ch-idx">
+      <div class="lvl">Nivel 04</div>
+      <div class="big">04</div>
+    </div>
+    <div class="ch-main">
+      <h3>Elige tus <span class="it">campeones</span></h3>
+      <div class="obj">Objetivo · Construir tu stack personal con roles definidos</div>
+      <p class="lead">Como en los videojuegos: no peleas con todos los personajes a la vez. Cada campeón tiene un rol. Un stack de 3 bien dominadas vale más que 10 usadas a medias. Aquí entra la primera decisión de pago consciente.</p>
+      <div class="tools">
+        <span class="tool">Docente</span>
+        <span class="tool">Emprendedor</span>
+        <span class="tool">Profesional</span>
+        <span class="tool">Vendedor</span>
+      </div>
+    </div>
+    <div class="ch-side">
+      <div class="side-tag">Regla de oro del stack</div>
+      <ul>
+        <li><span class="bullet">1</span><span>Semanas 1-3: una IA de conversación + una especializada</span></li>
+        <li><span class="bullet">2</span><span>Agrega herramientas solo cuando la anterior ya sea hábito</span></li>
+        <li><span class="bullet">3</span><span>Máximo 3 herramientas con roles claramente distintos</span></li>
+        <li><span class="bullet">4</span><span>Nunca pagues por algo que no usas 4+ veces por semana</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Level 5 -->
+  <article class="chapter">
+    <div class="ch-idx">
+      <div class="lvl">Nivel 05 · Final</div>
+      <div class="big">05</div>
+    </div>
+    <div class="ch-main">
+      <h3>Profundiza y <span class="it">sistematiza</span></h3>
+      <div class="obj">Objetivo · Documentar, automatizar, combinar</div>
+      <p class="lead">Pasar de usar IA a tener un sistema que trabaja coordinado. Delegar tareas reales. Combinar herramientas en flujos: Perplexity + NotebookLM, Gemini + Gamma, ChatGPT + Gamma. La IA deja de ser una app y se vuelve infraestructura.</p>
+      <div class="tools">
+        <span class="tool">Documentar</span>
+        <span class="tool">Sistematizar</span>
+        <span class="tool">Automatizar</span>
+        <span class="tool accent">Flujos</span>
+      </div>
+    </div>
+    <div class="ch-side">
+      <div class="side-tag">Las tres capas</div>
+      <ul>
+        <li><span class="bullet">A</span><span>Documenta: cuéntale a Claude todo lo que haces, paso a paso</span></li>
+        <li><span class="bullet">B</span><span>Sistematiza: Claude identifica ineficiencias y patrones</span></li>
+        <li><span class="bullet">C</span><span>Automatiza: conectores, skills y flujos entre herramientas</span></li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- ============ MANIFESTO PULL QUOTE ============ -->
+<section class="manifesto">
+  <div class="q-mark">“</div>
+  <blockquote>
+    Los tutoriales atraen audiencia.<br>
+    El criterio <span class="it">la retiene.</span>
+  </blockquote>
+  <cite>— Tesis del canal</cite>
+</section>
+
+<!-- ============ AUDIENCE ============ -->
+<section class="block" id="audiencia">
+  <div class="section-label">
+    <span class="num">03</span>
+    <span>Audiencia</span>
+    <span class="rule"></span>
+    <span>Para quién es este canal</span>
+  </div>
+
+  <div class="aud">
+    <div>
+      <h2>Para cualquiera que quiera <span class="it">mejorar su vida</span> con IA.</h2>
+      <p class="aud-sub">No se trata de jóvenes o mayores. No se trata de programadores. Se trata de cualquier persona que use su cabeza para trabajar, estudiar o emprender.</p>
+    </div>
+
+    <div class="aud-list">
+      <div class="aud-item">
+        <span class="idx">01</span>
+        <h5>El docente</h5>
+        <p>que quiere crear materiales educativos más rápido.</p>
+      </div>
+      <div class="aud-item">
+        <span class="idx">02</span>
+        <h5>El emprendedor</h5>
+        <p>que quiere automatizar partes de su negocio.</p>
+      </div>
+      <div class="aud-item">
+        <span class="idx">03</span>
+        <h5>El profesional</h5>
+        <p>que quiere investigar mejor y tomar mejores decisiones.</p>
+      </div>
+      <div class="aud-item">
+        <span class="idx">04</span>
+        <h5>El estudiante</h5>
+        <p>que quiere aprender más rápido.</p>
+      </div>
+      <div class="aud-item">
+        <span class="idx">05</span>
+        <h5>El vendedor</h5>
+        <p>que prepara propuestas sin esfuerzo.</p>
+      </div>
+      <div class="aud-item">
+        <span class="idx">06</span>
+        <h5>El trabajador de oficina</h5>
+        <p>que quiere ser eficiente y hacer más.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MASCOT ============ -->
+<section class="block">
+  <div class="mascot-row">
+    <div class="mascot-placeholder" aria-label="Placeholder para ilustración del guanaco"></div>
+    <div class="mascot-copy">
+      <h2>¿Por qué <span class="it">guanacos?</span></h2>
+      <p>Porque este canal nació pensado en El Salvador — en la gente que trabaja duro, que no está esperando que nadie le explique la IA, que la va a usar o no la va a usar según si alguien se la hace accesible.</p>
+      <p>El guanaco como mascota (pendiente de ilustración) es el recordatorio de que esto es local, humano y sin pedantería. La IA no es de Silicon Valley: es de quien la sepa usar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIKTOK STATS ============ -->
+<section class="block">
+  <div class="section-label">
+    <span class="num">04</span>
+    <span>Canal</span>
+    <span class="rule"></span>
+    <span>Datos en vivo · TikTok</span>
+  </div>
+
+  <div class="tt-wrap">
+    <div>
+      <div class="tt-tag">@iaparaguanacos · TikTok</div>
+      <h3>Cadencia <span class="it">real,</span><br>audiencia <span class="it">real.</span></h3>
+      <p class="tt-desc">Videos publicados Lunes, Miércoles, Viernes, Sábado y Domingo. Mezcla de teóricos, tutoriales paso a paso y Video Overviews de NotebookLM.</p>
+    </div>
+    <div class="tt-stats">
+      <div class="tt-stat">
+        <span class="k">Seguidores</span>
+        <span class="v">—<span class="unit">por conectar</span></span>
+        <span class="trend">en crecimiento</span>
+      </div>
+      <div class="tt-stat">
+        <span class="k">Videos / semana</span>
+        <span class="v">5</span>
+        <span class="trend">L · M · V · S · D</span>
+      </div>
+      <div class="tt-stat">
+        <span class="k">Niveles del curriculum</span>
+        <span class="v">6</span>
+        <span class="trend">del 00 al 05</span>
+      </div>
+      <div class="tt-stat">
+        <span class="k">Playlists activas</span>
+        <span class="v">8</span>
+        <span class="trend">+ radar + NotebookLM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAYLISTS ============ -->
+<section class="block" id="playlists">
+  <div class="pl-head">
+    <h2>Las <span class="it">playlists</span> son el curriculum visible.</h2>
+    <span class="note">// Tu diferenciación frente a canales de tutoriales sueltos</span>
+  </div>
+
+  <div class="pl-grid">
+    <div class="pl-card">
+      <span class="pl-num">Playlist · 00</span>
+      <div>
+        <h4>Desmitificación</h4>
+        <p>Videos introductorios. Puerta de entrada al canal.</p>
+      </div>
+    </div>
+    <div class="pl-card">
+      <span class="pl-num">Playlist · 01</span>
+      <div>
+        <h4>Tu Primera IA</h4>
+        <p>ChatGPT desde cero. Construye el hábito de consultar.</p>
+      </div>
+    </div>
+    <div class="pl-card">
+      <span class="pl-num">Playlist · 02</span>
+      <div>
+        <h4>Prompt &amp; Context</h4>
+        <p>La más buscada. La habilidad más transferible. Ancla.</p>
+      </div>
+    </div>
+    <div class="pl-card">
+      <span class="pl-num">Playlist · 03</span>
+      <div>
+        <h4>Explora el Ecosistema</h4>
+        <p>Comparativas, framework de decisión, Videos de Radar.</p>
+      </div>
+    </div>
+    <div class="pl-card">
+      <span class="pl-num">Playlist · 04</span>
+      <div>
+        <h4>Elige tus Campeones</h4>
+        <p>Stack personal por tipo de usuario.</p>
+      </div>
+    </div>
+    <div class="pl-card">
+      <span class="pl-num">Playlist · 05</span>
+      <div>
+        <h4>Flujos de Trabajo</h4>
+        <p>Combinaciones de herramientas y automatización.</p>
+      </div>
+    </div>
+    <div class="pl-card special">
+      <span class="pl-num">Playlist ⭐</span>
+      <div>
+        <h4>NotebookLM</h4>
+        <p>Contenido estrella. Transversal a todos los niveles.</p>
+      </div>
+    </div>
+    <div class="pl-card">
+      <span class="pl-num">Playlist · radar</span>
+      <div>
+        <h4>Videos de Radar</h4>
+        <p>2–4 min. Herramientas emergentes sin profundidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div>
+    <div class="wordmark">IA Para<br><span class="it">Guanacos</span></div>
+    <div class="tag">// Un curriculum para aprender a pensar con IA</div>
+  </div>
+  <div class="col">
+    <h6>Canal</h6>
+    <ul>
+      <li><a href="#">TikTok</a></li>
+      <li><a href="#">YouTube (próximo)</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </div>
+  <div class="col">
+    <h6>Curriculum</h6>
+    <ul>
+      <li><a href="#curriculum">Los 6 niveles</a></li>
+      <li><a href="#audiencia">Audiencia</a></li>
+      <li><a href="#playlists">Playlists</a></li>
+    </ul>
+  </div>
+  <div class="col">
+    <h6>Contacto</h6>
+    <ul>
+      <li><a href="#">Colaboraciones</a></li>
+      <li><a href="#">Prensa</a></li>
+      <li><a href="#">Newsletter</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="legal">
+  <span>© 2026 · IA Para Guanacos · Documento de trabajo, puede evolucionar con el canal.</span>
+  <span>Hecho con criterio, no con hype.</span>
+</div>
+
+<!-- ============ TWEAKS PANEL ============ -->
+<div id="tweaks" role="region" aria-label="Tweaks">
+  <header>
+    <span class="title">Tweaks</span>
+    <span class="dot"></span>
+  </header>
+  <div class="row">
+    <div class="label">Color acento</div>
+    <div class="opts" data-key="accent">
+      <div class="opt" data-value="terracotta">Terra</div>
+      <div class="opt" data-value="lime">Lima</div>
+      <div class="opt" data-value="ice">Hielo</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="label">Titulares</div>
+    <div class="opts" data-key="headline">
+      <div class="opt" data-value="serif">Serif</div>
+      <div class="opt" data-value="grotesk">Grotesk</div>
+      <div class="opt" data-value="mono">Mono</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="label">Densidad</div>
+    <div class="opts" data-key="density">
+      <div class="opt" data-value="editorial">Editorial</div>
+      <div class="opt" data-value="compact">Compacta</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- apply tweaks from saved state ----
+  function applyTweaks(t) {
+    document.documentElement.dataset.accent = t.accent;
+    document.documentElement.dataset.headline = t.headline;
+    document.documentElement.dataset.density = t.density;
+
+    document.querySelectorAll('#tweaks .opts').forEach(group => {
+      const key = group.dataset.key;
+      group.querySelectorAll('.opt').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.value === t[key]);
+      });
+    });
+  }
+
+  let state = { ...TWEAKS };
+  applyTweaks(state);
+
+  // ---- tweak clicks ----
+  document.querySelectorAll('#tweaks .opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const group = opt.closest('.opts');
+      const key = group.dataset.key;
+      const value = opt.dataset.value;
+      state[key] = value;
+      applyTweaks(state);
+      try {
+        window.parent.postMessage({
+          type: '__edit_mode_set_keys',
+          edits: { [key]: value }
+        }, '*');
+      } catch(e) {}
+    });
+  });
+
+  // ---- edit mode host protocol ----
+  window.addEventListener('message', (ev) => {
+    const data = ev.data || {};
+    if (data.type === '__activate_edit_mode') {
+      document.getElementById('tweaks').classList.add('visible');
+    } else if (data.type === '__deactivate_edit_mode') {
+      document.getElementById('tweaks').classList.remove('visible');
+    }
+  });
+  // announce availability AFTER listener is set up
+  try {
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+  } catch(e) {}
+</script>
+
+</body>
+</html>
